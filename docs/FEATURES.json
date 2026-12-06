@@ -1,0 +1,282 @@
+{
+  "model": "Hist Gradient Boosting",
+  "target": "disease",
+  "classes": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Emphysema",
+    "Lung Cancer",
+    "Normal / No Finding",
+    "Pleural Effusion",
+    "Pneumonia",
+    "Pneumothorax",
+    "Pulmonary Edema",
+    "Pulmonary Fibrosis",
+    "Tuberculosis (TB)"
+  ],
+  "base_features": [
+    {
+      "name": "fever",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "chills",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "fatigue",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "weakness",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "weight_loss",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "loss_of_appetite",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "night_sweats",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "cough",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "chronic_cough",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "dry_cough",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "productive_cough",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "sputum",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "hemoptysis",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "shortness_of_breath",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "breathlessness",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "wheezing",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "rapid_breathing",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "difficulty_breathing",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "chest_pain",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "pleuritic_chest_pain",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "chest_tightness",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "chest_pressure",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "cyanosis",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "rapid_heart_rate",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "hoarseness",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "leg_swelling",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "abdominal_swelling",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "orthopnea",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "clubbing",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "exercise_intolerance",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "smoking_history",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "asbestos_exposure",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "tb_exposure",
+      "type": "binary (0/1)",
+      "example": 1
+    },
+    {
+      "name": "recent_surgery",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "immobility",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "chronic_lung_history",
+      "type": "binary (0/1)",
+      "example": 0
+    },
+    {
+      "name": "age",
+      "type": "number",
+      "example": 45
+    },
+    {
+      "name": "bmi",
+      "type": "number",
+      "example": 19
+    },
+    {
+      "name": "gender",
+      "type": "binary (0/1)",
+      "example": 1
+    }
+  ],
+  "derived_features": [
+    "symptom_count",
+    "respiratory_pattern",
+    "infection_pattern",
+    "chest_pattern",
+    "fluid_pattern",
+    "severe_respiratory_pattern",
+    "chronic_pattern",
+    "fever_cough_combo",
+    "cough_sputum_combo",
+    "cough_blood_combo",
+    "chest_breath_combo",
+    "pleural_breath_combo",
+    "wheeze_breath_combo",
+    "orthopnea_breath_combo",
+    "swelling_breath_combo",
+    "chronic_weight_combo",
+    "chronic_night_sweat_combo",
+    "dry_cough_exercise_combo",
+    "surgery_breath_combo",
+    "smoking_chronic_cough_combo",
+    "age_respiratory_load",
+    "smoking_respiratory_load"
+  ],
+  "derived_note": "Derived pattern/combo/load features are computed by the API from the base features when omitted; they may also be sent explicitly.",
+  "example_request": {
+    "features": {
+      "fever": 1,
+      "chills": 0,
+      "fatigue": 1,
+      "weakness": 0,
+      "weight_loss": 1,
+      "loss_of_appetite": 1,
+      "night_sweats": 1,
+      "cough": 1,
+      "chronic_cough": 1,
+      "dry_cough": 0,
+      "productive_cough": 1,
+      "sputum": 1,
+      "hemoptysis": 1,
+      "shortness_of_breath": 0,
+      "breathlessness": 0,
+      "wheezing": 0,
+      "rapid_breathing": 0,
+      "difficulty_breathing": 0,
+      "chest_pain": 0,
+      "pleuritic_chest_pain": 0,
+      "chest_tightness": 0,
+      "chest_pressure": 0,
+      "cyanosis": 0,
+      "rapid_heart_rate": 0,
+      "hoarseness": 0,
+      "leg_swelling": 0,
+      "abdominal_swelling": 0,
+      "orthopnea": 0,
+      "clubbing": 0,
+      "exercise_intolerance": 0,
+      "smoking_history": 0,
+      "asbestos_exposure": 0,
+      "tb_exposure": 1,
+      "recent_surgery": 0,
+      "immobility": 0,
+      "chronic_lung_history": 0,
+      "age": 45,
+      "bmi": 19,
+      "gender": 1
+    }
+  }
+}
